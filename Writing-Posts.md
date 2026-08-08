@@ -58,19 +58,27 @@ collections: [some-slug]
 
 ## 渲染注意
 
-- 正文说明性冒号优先用**全角** `：`（半角 `:` 偶发被当成 HTML 标签解析）
+- 正文说明性冒号优先用**全角** `：`（半角 `:` 偶发被当成 HTML 标签解析；时间戳写成 `13：06` 或代码形式）
 - 附件卡语法：`::note{file="notes/xxx.md"}`（文件在 `public/` 下）— 与 Docusaurus 的 `:::note` **不是**同一套
-- Mermaid / PlantUML / Wiki Link 等见 `src/plugins/`（功能 Wiki 页后续可拆）
+- Mermaid 正文流程图**默认横版**（`flowchart LR`）；PlantUML / Wiki Link 等见 `src/plugins/`
 
 ## 发文流水线（站主 / Agent）
 
-按素材来源分支（细则在 [`AGENTS.md`](https://github.com/Aafff623/fork-Firefly/blob/master/AGENTS.md)，此处不复制全文）：
+按素材来源分支（细则在 [`AGENTS.md`](https://github.com/Aafff623/fork-Firefly/blob/master/AGENTS.md) · [`docs/agents/workflow.md`](https://github.com/Aafff623/fork-Firefly/blob/master/docs/agents/workflow.md)，此处不复制全文）：
 
 | 路径 | 源 | 技能链 |
 |---|---|---|
 | 甲 | 固定 Obsidian vault | `ob2blog` → `site-cascade` |
-| 乙 | 会话 / 调研 | `knowledge-extract` → `knowledge-output` → `site-cascade` |
+| 乙 | 会话 / 调研 / **BibiGPT 导出原料** | `knowledge-extract` → `knowledge-output` →（出箱后）`site-cascade` |
+
+### 乙路径 · BibiGPT 原料（本站增量）
+
+- 网页会员粘贴链接总结 → 吃 **Plus 会员额度**；MCP / API Key 另计 credits，默认别用 MCP「省粘贴」去烧 API。
+- BibiGPT 输出当**高保真阅读材料**，不是终稿：Agent 须用工具搜证（版本号、上下文窗口、「官方承认」等），再提炼。
+- 来源模块 ID：`session` / `paste-md` / `bibigpt` / `mixed` — 见仓库 `knowledge-extract/references/source-modules.md`。
+- **`bibigpt` 源默认进草稿箱**本地预览；你说「可以发了 / 出箱」再迁正式 `posts/<slug>/` 并 cascade。
+- `category` 仍须对照 `CONTEXT.md` 词表确认后再写盘。
 
 收尾级联会更新动态、统计、分类标签、热力图等。空壳脚手架 `pnpm new-post` 仍可用。
 
-下一步：[Deploy-Vercel](Deploy-Vercel) · [Configuration-Overview](Configuration-Overview)
+下一步：[Deploy-Vercel](Deploy-Vercel) · [Configuration-Overview](Configuration-Overview) · [Dynamic-and-Timeline](Dynamic-and-Timeline)

@@ -40,6 +40,14 @@
 即使 `musicPlayerConfig.showInSidebar: true`，仍要在 `sidebarConfig` 里有 `type: "music"` 且 `enable`。  
 本站可能关掉侧栏音乐、只留顶栏音符——以现行配置为准。见 [Music-Player](Music-Player)。
 
+## 日历备用封面（fork）
+
+侧栏日历若启用封面 GIF，仓库内备有 style-17 库存（路径以现行为准）：
+
+`public/assets/images/widgets/calendar/stock/`（含 `stock-*.gif` 与 README）
+
+换季或缺封面时可先用库存，不必立刻生图。
+
 ## 官方文档怎么用
 
 标准 widget 的 `specificConfig` 键 → 官方两篇侧栏文档。  

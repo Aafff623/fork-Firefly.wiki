@@ -18,7 +18,7 @@
 1. [Getting-Started](Getting-Started) — 环境、命令、双端口
 2. [Official-Docs-Map](Official-Docs-Map) — 官方 31 篇怎么对照本站
 3. [Configuration-Overview](Configuration-Overview) — 配置地图 + 差异速查
-4. [Writing-Posts](Writing-Posts) · [Collections](Collections) — 文章 / 草稿箱 / 合集
+4. [Writing-Posts](Writing-Posts) · [Collections](Collections) — 文章 / 草稿箱 / 合集（乙路径含 **BibiGPT** 原料）
 5. [Deploy-Vercel](Deploy-Vercel) — Vercel 交付
 
 ## 功能手册（fork 重点）
@@ -28,7 +28,7 @@
 - [Comments-Waline](Comments-Waline) — 本站 **Waline**
 - [Sprite-Pets](Sprite-Pets) — 桌宠（替代未启用的 Live2D/Spine）
 - [Sidebar-Widgets](Sidebar-Widgets) — 侧栏 + 节日礼盒
-- [Search-Pagefind](Search-Pagefind) · [Dynamic-and-Timeline](Dynamic-and-Timeline)
+- [Search-Pagefind](Search-Pagefind) · [Dynamic-and-Timeline](Dynamic-and-Timeline) — 动态含 **Agent 身份** / `/agents`
 
 ## 排障 / 架构 / 贡献
 
