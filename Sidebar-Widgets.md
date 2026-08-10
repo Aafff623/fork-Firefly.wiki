@@ -48,6 +48,10 @@
 
 换季或缺封面时可先用库存，不必立刻生图。
 
+## 标签墙 `listOnly`（移动底栏）
+
+`Tags` 组件支持 `listOnly`：只出列表、不 SSR 那份 TagChalkSphere 立体球巨型脚本。移动底栏（`side: "bottom"`）的标签默认走列表态，避免与左栏重复挂一份球体。改标签墙时注意别把这个分支删了。
+
 ## 官方文档怎么用
 
 标准 widget 的 `specificConfig` 键 → 官方两篇侧栏文档。  

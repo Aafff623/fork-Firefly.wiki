@@ -33,6 +33,7 @@
 ## 排障 / 架构 / 贡献
 
 - [FAQ](FAQ) · [Troubleshooting](Troubleshooting)
+- [Performance](Performance) — 性能专项（LCP / 泄漏 / 覆盖率，含探针方法）
 - [Architecture](Architecture) · [Contributing](Contributing)
 
 主仓：[`CONTEXT.md`](https://github.com/Aafff623/fork-Firefly/blob/master/CONTEXT.md) · [`AGENTS.md`](https://github.com/Aafff623/fork-Firefly/blob/master/AGENTS.md)

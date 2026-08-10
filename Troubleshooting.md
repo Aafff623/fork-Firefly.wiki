@@ -34,3 +34,13 @@
 ## 布局改炸
 
 刚动过 `Layout.astro` / `MainGridLayout.astro`？这两文件挂 Swup/壁纸/桌宠/音乐钩子 — 回滚或缩小 diff。见 [Architecture](Architecture)。
+
+## 性能复测「改了却没变化」
+
+1. **本地 server 锁 `dist`**：有进程 serve 着 `dist/client`（如 `python -m http.server`），`pnpm build` 产物不更新，复测全是旧包的假象。先 `rm -rf dist .astro` + 停掉占用进程再 build。
+2. **`.astro` 缓存被清**：dev server 文章列表空 / 文章页 404。重启 dev server 让其重建内容集合缓存。
+3. **探针打的是旧部署**：线上 Preview 有缓存/SSO，确认探针目标是最新 build。性能排查方法见 [Performance](Performance)。
+
+## Windows 构建偶发
+
+- `EPERM ... symlink`（`@astrojs/vercel` 在 `astro:build:done` 钩子里 symlink 依赖）：Windows 权限问题，**静态产物 `dist/client` 已生成**，Vercel 云端无此问题。本地只需静态产物时可忽略；缺 Pagefind 索引就补跑 `npx pagefind --site dist/client && npx tsx scripts/sync-pagefind-output.ts`。

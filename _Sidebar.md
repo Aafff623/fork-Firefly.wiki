@@ -18,6 +18,7 @@
 
 ### Ops
 * [Deploy-Vercel](Deploy-Vercel)
+* [Performance](Performance) — 性能专项
 * [Troubleshooting](Troubleshooting)
 
 ### Contributing
