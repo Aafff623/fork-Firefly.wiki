@@ -115,6 +115,17 @@ Swup 多跳会累积匿名监听器 / observer / timer。`src/lib/page-lifecycle
 | 旧部署探针数据 | 拿着过期数据当现状 | 先确认探针打的是不是最新部署/最新 build |
 | 只信「报告说快」 | 优化无数字背书 | 每项改动必须探针前后对比 |
 
+## V9：文章跳转原子化（2026-08-21 · v1.4.0）
+
+对照 2x.nz 现网调研后重构文章导航关键路径：
+
+- **同帧提交**：DOM 替换、URL pushState、布局切换与回顶压进 `content:replace` 的同一个同步 task，浏览器无法绘制「新 URL + 旧首页」中间态；1.5s 强制慢网复审中三者于 2368ms 同帧出现。
+- **意图预取**：自建 2 并发队列接管 pointerover / focusin / touchstart，仅空闲预取首两篇；Swup 插件默认预载关闭。
+- **失败保页**：请求失败保留旧 URL / DOM / 滚动并弹非阻塞重试提示；Back / Forward 恢复原滚动位，无重复历史压栈。
+- **动效让渡**：导航等待期暂停桌宠逐帧、标签球与氛围动画，`rAF` 化桌宠播放并引入距离感知漫游。
+
+门禁：导航 18/18、UI 动效 10/10、owner 静态 9 + 动态 12、社区 9/9；`astro check` 0 errors。详见主仓 `docs/outputs/prd/navigation-owner-experience/prd.md`。
+
 ## 相关
 
 - 主仓 handoff：`docs/outputs/handoff/perf-optimization-2026-08-09.md` · `docs/outputs/handoff/perf-optimization-2026-08-13-v3.md`
