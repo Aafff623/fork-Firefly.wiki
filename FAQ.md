@@ -44,10 +44,10 @@ A: 站点引擎可能把半角 `:` 后内容当成 HTML 标签解析。正文说
 ## 部署
 
 **Q: 默认部署到哪？**  
-A: Vercel 项目 `fork-firefly`。见 [Deploy-Vercel](Deploy-Vercel)。
+A: 主入口 `www.threetwoa.live` 由 EdgeOne CDN 回源 Vercel 项目 `fork-firefly`；Cloudflare 管 DNS 与 R2 图床。见 [Deploy-and-CDN](Deploy-Vercel)。
 
 **Q: 要不要开 Cloudflare Workers？**  
-A: 本仓默认静态站。勿随意设 `CF_WORKERS`，除非你明确要切 adapter。
+A: 当前不用。Cloudflare 负责 DNS / R2，不托管主站；勿随意设 `CF_WORKERS`，除非明确要切 adapter 并重做 API 回归。
 
 **Q: 换域名要注意什么？**  
 A: 同步改 `siteConfig.site_url`（影响 site、OG、sitemap 等）。

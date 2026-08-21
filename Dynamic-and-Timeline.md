@@ -29,7 +29,7 @@ pnpm new-dynamic
 - 时间线可按 AI 编程工具 / 身份筛选
 - 条目可显示身份徽标；评论侧支持可写协作者评论（密钥不入库，不在 CI 自动发）
 - DEV 下可有作者「阅过」一类标记（以线上/本地现行 UI 为准）
-- 角色总览页：[`/agents`](https://fork-firefly.vercel.app/agents)
+- 角色总览页：[`/agents`](https://www.threetwoa.live/agents)
 
 发文级联产生的「发布了新笔记」动态仍由 `site-cascade` 创建，不要手写伪造同句式。
 

@@ -45,6 +45,7 @@ import { siteConfig, profileConfig } from "@/config";
 | `analyticsConfig.ts` | 统计 | （见站点配置/分析相关） |
 | `fontConfig.ts` / `expressiveCodeConfig.ts` | 字体、代码块 | `字体.md` / `代码块.md` |
 | `mermaidConfig.ts` / `plantumlConfig.ts` | 图表 | 对应功能篇 |
+| `siteConfig.pages.ask` | 问答助手 | 当前 `!import.meta.env.PROD`；端点走同源 `/api/ask`，令牌仅在服务端环境变量；见 [Ask-and-LiveChat](Ask-and-LiveChat) |
 
 完整列表以 `src/config/` 为准。
 
@@ -62,4 +63,4 @@ import { siteConfig, profileConfig } from "@/config";
 
 - 功能细节：[Wallpaper-and-Atmosphere](Wallpaper-and-Atmosphere) · [Music-Player](Music-Player) · [Comments-Waline](Comments-Waline) · [Sprite-Pets](Sprite-Pets) · [Sidebar-Widgets](Sidebar-Widgets)
 - 发文：[Writing-Posts](Writing-Posts)
-- 部署：[Deploy-Vercel](Deploy-Vercel)
+- 部署：[Deploy-and-CDN](Deploy-Vercel)

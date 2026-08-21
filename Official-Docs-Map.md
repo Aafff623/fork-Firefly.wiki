@@ -55,5 +55,6 @@
 | 合集嵌套 | `src/config/collectionsConfig.ts` |
 | Agent 发文双路径 | 仓库 [`AGENTS.md`](https://github.com/Aafff623/fork-Firefly/blob/master/AGENTS.md)（勿贴全文） |
 | 节日礼盒交互 | [Sidebar-Widgets](Sidebar-Widgets) |
+| 站点问答助手（MaxKB） | [Ask-and-LiveChat](Ask-and-LiveChat) |
 
 运维短备忘（主仓）：[`docs/knowledge/firefly-ops.md`](https://github.com/Aafff623/fork-Firefly/blob/master/docs/knowledge/firefly-ops.md)

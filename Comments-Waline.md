@@ -23,7 +23,7 @@
 | `waline.emoji` | 表情包 CDN 列表 |
 | `waline.login` | `enable` / `force` / `disable`（匿名与 OAuth 策略） |
 
-贴纸建议（`stickerSuggest`）等扩展以配置文件注释为准；密钥、COS 上传凭据放 **Vercel Env**，不要写进仓库。
+贴纸建议（`stickerSuggest`）等扩展以配置文件注释为准；评论大图优先 Cloudflare R2，COS 是兼容链。`R2_*` / `COS_*` 等服务端凭据放 **Vercel Env**，不要写进仓库。
 
 ## 访客侧
 

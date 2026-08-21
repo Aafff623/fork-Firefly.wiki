@@ -1,7 +1,8 @@
 # Performance
 
-本站做过一轮系统的**前端性能专项**（分支 `optimize-blog-performance`，28+ 个 perf commit）。  
-本页记录：目标、方法、实测数字、踩过的坑、复测工具。改性能前先读，别凭直觉下手。
+本站的系统前端性能专项已推进到 V3，并合入 `master`。
+
+本页记录目标、方法、实测数字、移动端规则与复测边界。改性能前先读，别凭直觉下手。
 
 > 核心结论：**瓶颈往往不在「下载慢」，而在「画不出来」**。先上探针拿证据，再改代码。
 
@@ -23,6 +24,32 @@
 | 节点净增（20 跳） | 123642 | 97240 | -21% |
 | 首屏字体请求 | 50 | 6 | 收敛 |
 | 功能回归 | — | 8 页全 200、0 报错 | 通过 |
+
+上表是 2026-08-09 的同环境历史基线。2026-08-13 V3 继续处理移动端信息密度、DOM、forced layout、TagCloud reflow 和组件生命周期：
+
+| V3 指标 | 参考值 | 当前值 | 变化与口径 |
+|---|---:|---:|---|
+| 移动端 LCP | 3241 ms | 2221 ms | -31.5%；线上旧版 vs 本地当前版，趋势值 |
+| 桌面 LCP | 1696 ms | 420 ms | -75.2%；环境不可比，仅作方向验证 |
+| 移动端 DOM 节点 | 3597 | 3015 | -16.2% |
+| 桌面 DOM 节点 | 3598 | ≈3200 | -11.1% |
+| 移动端 forced layout | 3734 ms | 2590 ms | -30.6% |
+| TagCloud reflow | 723 ms | 140 ms | -80.6% |
+| CLS | — | 0 | 当前验收值 |
+
+V3 的关键边界：LCP 跨线上 / localhost 的数据不当作严格 A/B；DOM、reflow、CLS 与功能回归用于判断当前实现是否退化。
+
+## 移动端不是 PC 等比缩小
+
+小屏使用“删冗余、缩控件、保主链路”的规则：
+
+- RepelText 字符与 TagCloud CDN / 动画在移动端归零；
+- Calendar / Recommend 不重复拉 `allPostMeta`；
+- 底部冗余侧栏不渲染；
+- 主题切换从 `85×40` 长条缩为 `35×35` icon；
+- Footer、CategoryBar、Navbar 和分页按触控尺寸与信息优先级重排。
+
+这些是响应式产品决策，不是把桌面端整体缩放。
 
 ## 移动 LCP 案例：一张图为什么 21s 才画出来
 
@@ -75,7 +102,7 @@ Swup 多跳会累积匿名监听器 / observer / timer。`src/lib/page-lifecycle
 
 完整探针脚本在 Codex 会话证据目录（见主仓 handoff 文档索引）。核心方法：
 
-- **本地验证**：`rm -rf dist .astro` + `pnpm build` + `python -m http.server <port>` serve `dist/client`，探针 `FIREFLY_PERF_BASE=http://127.0.0.1:<port>`。
+- **本地验证**：Windows 先确认没有进程锁住 `dist`，再清理 `dist` / `.astro`、执行 `pnpm build`，用本地静态服务托管 `dist/client`；探针目标显式设为本地 URL。
 - **LCP 诊断**：CDP `Network.requestWillBeSent` 抓请求发起方 + `PerformanceObserver('largest-contentful-paint')` 拿 `loadTime`/`renderTime` + longtask/Profiler 定位主线程瓶颈。
 - **泄漏**：20 跳 Swup 导航后对比 `JSEventListeners` / `Nodes` / `JSHeapUsedSize` 净增。
 
@@ -83,12 +110,12 @@ Swup 多跳会累积匿名监听器 / observer / timer。`src/lib/page-lifecycle
 
 | 坑 | 现象 | 正解 |
 |---|---|---|
-| 本地 server 锁 `dist` | 改了代码复测全假象 | 验证前 `rm -rf dist .astro` + 停掉 serve `dist/client` 的进程 |
+| 本地 server 锁 `dist` | 改了代码复测全假象 | 验证前停掉 serve `dist/client` 的进程，再用 PowerShell 清理指定的 `dist` / `.astro` |
 | `.astro` 缓存被清 | dev server 文章列表空 / 文章页 404 | 重启 dev server（内容集合缓存重建） |
 | 旧部署探针数据 | 拿着过期数据当现状 | 先确认探针打的是不是最新部署/最新 build |
 | 只信「报告说快」 | 优化无数字背书 | 每项改动必须探针前后对比 |
 
 ## 相关
 
-- 主仓 handoff：`docs/outputs/handoff/perf-optimization-2026-08-09.md`
-- [Architecture](Architecture) · [Troubleshooting](Troubleshooting) · [Deploy-Vercel](Deploy-Vercel)
+- 主仓 handoff：`docs/outputs/handoff/perf-optimization-2026-08-09.md` · `docs/outputs/handoff/perf-optimization-2026-08-13-v3.md`
+- [Architecture](Architecture) · [Troubleshooting](Troubleshooting) · [Deploy-and-CDN](Deploy-Vercel)

@@ -27,6 +27,7 @@ pnpm install --registry https://registry.npmjs.org
 |---|---|
 | `pnpm dev` | 本地站点 → http://127.0.0.1:4321/ |
 | `pnpm build` | LQIP → Astro → 字体子集 → Pagefind |
+| `EDGEONE=1 pnpm run build:edgeone` | EdgeOne Pages 历史适配链回归，不是当前生产主托管 |
 | `pnpm check` / `pnpm type-check` | 诊断 |
 | `pnpm new-post <slug>` | 新文章脚手架 |
 | `pnpm new-d` / `pnpm new-dynamic` | 新动态 |
@@ -57,4 +58,4 @@ pnpm install --registry https://registry.npmjs.org
 **先看差异再抄键**： [Official-Docs-Map](Official-Docs-Map)。  
 上游在线：https://docs-firefly.cuteleaf.cn
 
-下一步：[Configuration-Overview](Configuration-Overview) · [Writing-Posts](Writing-Posts) · [Deploy-Vercel](Deploy-Vercel)
+下一步：[Configuration-Overview](Configuration-Overview) · [Writing-Posts](Writing-Posts) · [Deploy-and-CDN](Deploy-Vercel)

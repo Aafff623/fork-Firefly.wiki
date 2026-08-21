@@ -29,6 +29,16 @@
 素材与许可：`public/pets/` · [`public/pets/README.md`](https://github.com/Aafff623/fork-Firefly/blob/master/public/pets/README.md)  
 换皮/抓取说明：主仓 `docs/knowledge/codex-pet-picker.md`（若存在）。
 
+## 点击桌宠弹问答浮窗
+
+DEV 环境下，点击桌宠会弹出站点问答助手浮窗（MaxKB 驱动，基于博客内容回答问题）。生产当前 `siteConfig.pages.ask = false`，不挂载浮窗。
+
+- 触发：`MainGridLayout.astro` 全局 click 委托 `[data-pet-id]` → `pet:livechat:toggle`
+- 浮窗组件：`LiveChatWidget.astro`（全站挂载，默认隐藏，点桌宠才显形）
+- **触发耦合**：问答页开启但桌宠关闭时，独立 `/ask/` 仍可用，桌宠浮窗没有入口。
+
+详见 [Ask-and-LiveChat](Ask-and-LiveChat)。
+
 ## 想改回 Live2D/Spine？
 
 1. 关 `spritePetConfig.enable`
